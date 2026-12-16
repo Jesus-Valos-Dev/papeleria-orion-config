@@ -1,0 +1,17 @@
+server:
+  address: ${SERVICE_BIND_ADDRESS:127.0.0.1}
+eureka:
+  instance:
+    hostname: ${SERVICE_HOSTNAME:localhost}
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+spring:
+  cloud:
+    loadbalancer:
+      cache:
+        enabled: false
+  mvc:
+    problemdetails:
+      enabled: true

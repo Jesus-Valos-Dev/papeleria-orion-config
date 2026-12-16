@@ -1,0 +1,10 @@
+server:
+  port: 8085
+spring:
+  datasource:
+    url: ${INVENTARIO_DB_URL:jdbc:postgresql://localhost:5432/db_inventario}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD}
+  sql:
+    init:
+      mode: always

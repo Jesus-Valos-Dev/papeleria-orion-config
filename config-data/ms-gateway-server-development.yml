@@ -1,0 +1,54 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins:
+                  - http://localhost:4200
+                allowedMethods: [GET, POST, PUT, DELETE, OPTIONS]
+                allowedHeaders: [Content-Type, Authorization, X-Request-Id, X-Client]
+                exposedHeaders: [X-Gateway]
+                allowCredentials: true
+                maxAge: 3600
+          default-filters:
+            - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials, RETAIN_UNIQUE
+            - AddResponseHeader=X-Gateway, ms-gateway-server
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+          httpclient:
+            response-timeout: 30s
+          routes:
+            - id: producto-consulta
+              uri: lb://ms-producto-service
+              predicates:
+                - Path=/producto/**
+            - id: catalogo
+              uri: lb://ms-catalogo-service
+              predicates:
+                - Path=/categoria/**,/productos/**
+            - id: compras
+              uri: lb://ms-compras-service
+              predicates:
+                - Path=/compras/**,/proveedores/**
+            - id: ventas
+              uri: lb://ms-ventas-service
+              predicates:
+                - Path=/ventas/**,/clientes/**
+            - id: caja
+              uri: lb://ms-caja-service
+              predicates:
+                - Path=/caja
+                - Method=GET
+            - id: inventario
+              uri: lb://ms-inventario-service
+              predicates:
+                - Path=/inventario/**
+                - Method=GET
